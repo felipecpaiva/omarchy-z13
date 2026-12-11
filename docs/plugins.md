@@ -142,7 +142,8 @@ default. What I run:
   "stripWindowClick": true,
   "stripWindowHover": true,
   "selectionWidth": 2,
-  "selectionColor": "foreground"
+  "selectionColor": "foreground",
+  "stripCurrentBorder": false
 }
 ```
 
@@ -156,6 +157,8 @@ What that gives me `[tested here]`:
 - A click on a window in a preview opens that window, also from another desktop.
 - The selection ring is 2 px, in the theme's text colour, so it follows the theme. I picked 2 px to
   match the window outline in the previews.
+- Only one thing is lit at a time. The desktop I am on is marked by its number, not a bright border,
+  and the ring in the big view hides while the pointer is on the strip.
 
 Not sure yet: how the spread previews look with a dozen desktops on an external monitor. I have only
 used them on the built-in screen with 4 desktops.
