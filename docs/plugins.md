@@ -105,7 +105,7 @@ on the overview works. Touch screen gestures need `hyprgrass`, see [minimal.md](
 
 ### Local patches, sent upstream
 
-My installed copy carries five changes, each sent as a pull request:
+My installed copy carries ten changes, each sent as a pull request. Updated 2026-12-11:
 
 | PR | Change |
 |---|---|
@@ -114,13 +114,51 @@ My installed copy carries five changes, each sent as a pull request:
 | [#3](https://github.com/henriSchulz/omarchy-mission-control/pull/3) | A tap closes the overview in 140 ms with no wait. The swipe is unchanged. |
 | [#4](https://github.com/henriSchulz/omarchy-mission-control/pull/4) | White overview text gets a thin dark outline, so it reads on a light wallpaper |
 | [#6](https://github.com/henriSchulz/omarchy-mission-control/pull/6) | A tapped window on the same desktop gets focus, not only the front. Before, scrolling went to the old window until one more tap. |
+| [#8](https://github.com/henriSchulz/omarchy-mission-control/pull/8) | Desktop numbers in the strip follow the keys on every monitor |
+| [#9](https://github.com/henriSchulz/omarchy-mission-control/pull/9) | A window whose capture fails comes back instead of staying empty. My first version waited for a signal Quickshell never sends; the second commit checks for a copy with no picture after 1 s. |
+| [#10](https://github.com/henriSchulz/omarchy-mission-control/pull/10) | After a swipe up with a still cursor, the window under it can be clicked and gets its outline |
+| [#11](https://github.com/henriSchulz/omarchy-mission-control/pull/11) | A tap on another desktop's preview switches to it and keeps the overview open. Before, it closed. |
+| [#12](https://github.com/henriSchulz/omarchy-mission-control/pull/12) | Optional settings for the desktop previews and the selection ring (below). Builds on #2. |
 
-The patch is a local commit on a `local-patches` branch in the plugin folder. A plugin update then
-cannot fast forward and stops with an error, so it cannot delete the patch. My post-update hook also
+The patches are local commits on a `local-patches` branch in the plugin folder. A plugin update then
+cannot fast forward and stops with an error, so it cannot delete them. My post-update hook also
 skips this plugin until the PRs merge.
 
 After they merge: in the plugin folder run `git switch main && git branch -D local-patches`, then
 `omarchy plugin update henri.missioncontrol` and `omarchy restart shell`.
+
+### My settings (from #12)
+
+They live in the plugin's entry in `~/.config/omarchy/shell.json` and apply live. All are off by
+default. What I run:
+
+```json
+{
+  "id": "henri.missioncontrol",
+  "stripSpread": true,
+  "stripOverflow": 0.10,
+  "stripDepth": true,
+  "stripTallPreviews": true,
+  "stripWindowClick": true,
+  "stripWindowHover": true,
+  "selectionWidth": 2,
+  "selectionColor": "foreground"
+}
+```
+
+What that gives me `[tested here]`:
+
+- A desktop preview with overlapping windows spreads them out, so I see both my browser and my chat
+  app on desktop 1. With many windows it shows the most recent ones that stay readable (3 on this
+  screen with half-screen windows) and a "+N" for the rest.
+- Spread windows reach a little past the preview to the sides and below, never above, because the
+  strip is at the top edge of the screen.
+- A click on a window in a preview opens that window, also from another desktop.
+- The selection ring is 2 px, in the theme's text colour, so it follows the theme. I picked 2 px to
+  match the window outline in the previews.
+
+Not sure yet: how the spread previews look with a dozen desktops on an external monitor. I have only
+used them on the built-in screen with 4 desktops.
 
 ### Test without touching the machine
 
